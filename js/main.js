@@ -8,6 +8,38 @@
   var STORAGE_KEY = "gvt-lang";
   var htmlEl = document.documentElement;
 
+  /* ---------------- Location map pin overlay ---------------- */
+  /* Positions custom pins over the Google Maps embed using the same
+     Web Mercator projection Google uses, so pins line up with the map's
+     initial center/zoom (positions will drift if the visitor pans/zooms). */
+
+  (function () {
+    var wrap = document.getElementById("gmapWrap");
+    if (!wrap) return;
+
+    var zoom = parseFloat(wrap.getAttribute("data-zoom")) || 15;
+    var centerLat = parseFloat(wrap.getAttribute("data-center-lat"));
+    var centerLon = parseFloat(wrap.getAttribute("data-center-lon"));
+
+    function project(lat, lon) {
+      var siny = Math.min(Math.max(Math.sin(lat * Math.PI / 180), -0.9999), 0.9999);
+      var worldSize = 256 * Math.pow(2, zoom);
+      var x = worldSize * (0.5 + lon / 360);
+      var y = worldSize * (0.5 - Math.log((1 + siny) / (1 - siny)) / (4 * Math.PI));
+      return { x: x, y: y };
+    }
+
+    var center = project(centerLat, centerLon);
+
+    wrap.querySelectorAll(".gmap-pin").forEach(function (pin) {
+      var lat = parseFloat(pin.getAttribute("data-lat"));
+      var lon = parseFloat(pin.getAttribute("data-lon"));
+      var p = project(lat, lon);
+      pin.style.left = "calc(50% + " + (p.x - center.x) + "px)";
+      pin.style.top = "calc(50% + " + (p.y - center.y) + "px)";
+    });
+  })();
+
   /* ---------------- Language switching ---------------- */
 
   function detectDefaultLang() {
@@ -70,65 +102,101 @@
     });
   }
 
-  /* ---------------- Hero slideshow ---------------- */
+  /* ---------------- Project media toggle ---------------- */
 
-  var heroSlides = document.querySelectorAll(".hero-slide");
-  if (heroSlides.length > 1) {
-    var heroIndex = 0;
-    setInterval(function () {
-      heroSlides[heroIndex].classList.remove("is-active");
-      heroIndex = (heroIndex + 1) % heroSlides.length;
-      heroSlides[heroIndex].classList.add("is-active");
-    }, 5000);
+  document.querySelectorAll(".project-media").forEach(function (media) {
+    var slides = media.querySelectorAll(".project-slide");
+    var next = media.querySelector(".project-media-next");
+    var index = 0;
+    if (next && slides.length > 1) {
+      next.addEventListener("click", function () {
+        slides[index].classList.remove("is-active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("is-active");
+      });
+    }
+  });
+
+  /* ---------------- Gallery scroll arrows ---------------- */
+
+  var gallery = document.querySelector(".photo-gallery");
+  var galleryPrev = document.querySelector(".gallery-prev");
+  var galleryNext = document.querySelector(".gallery-next");
+  if (gallery && galleryPrev && galleryNext) {
+    var scrollByAmount = function () {
+      var item = gallery.querySelector(".img-frame");
+      var gap = 16;
+      return item ? item.getBoundingClientRect().width + gap : 300;
+    };
+    galleryNext.addEventListener("click", function () {
+      gallery.scrollBy({ left: scrollByAmount(), behavior: "smooth" });
+    });
+    galleryPrev.addEventListener("click", function () {
+      gallery.scrollBy({ left: -scrollByAmount(), behavior: "smooth" });
+    });
   }
 
-  /* ---------------- News slider ---------------- */
+  /* ---------------- Gallery lightbox ---------------- */
 
-  var track = document.querySelector(".news-track");
-  var prevBtn = document.querySelector(".news-prev");
-  var nextBtn = document.querySelector(".news-next");
-  if (track && prevBtn && nextBtn) {
-    var cards = track.children.length;
-    var index = 0;
+  if (gallery) {
+    var galleryImgs = Array.prototype.slice.call(gallery.querySelectorAll(".img-frame img"));
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = lightbox ? lightbox.querySelector(".lightbox-img") : null;
+    var lightboxClose = lightbox ? lightbox.querySelector(".lightbox-close") : null;
+    var lightboxPrev = lightbox ? lightbox.querySelector(".lightbox-prev") : null;
+    var lightboxNext = lightbox ? lightbox.querySelector(".lightbox-next") : null;
+    var lightboxIndex = 0;
 
-    function visibleCount() {
-      return window.innerWidth <= 900 ? 1 : 3;
+    function showLightbox(i) {
+      lightboxIndex = (i + galleryImgs.length) % galleryImgs.length;
+      lightboxImg.src = galleryImgs[lightboxIndex].currentSrc || galleryImgs[lightboxIndex].src;
+      lightboxImg.alt = galleryImgs[lightboxIndex].alt || "";
     }
 
-    function update() {
-      var max = Math.max(0, cards - visibleCount());
-      if (index > max) index = max;
-      if (index < 0) index = 0;
-      var cardWidth = track.children[0].getBoundingClientRect().width;
-      var gap = 30;
-      track.style.transform = "translateX(-" + index * (cardWidth + gap) + "px)";
+    function openLightbox(i) {
+      if (!lightbox || !galleryImgs.length) return;
+      showLightbox(i);
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
     }
 
-    nextBtn.addEventListener("click", function () {
-      var max = Math.max(0, cards - visibleCount());
-      index = index < max ? index + 1 : 0;
-      update();
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    galleryImgs.forEach(function (img, i) {
+      img.addEventListener("click", function () { openLightbox(i); });
     });
 
-    prevBtn.addEventListener("click", function () {
-      var max = Math.max(0, cards - visibleCount());
-      index = index > 0 ? index - 1 : max;
-      update();
-    });
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener("click", function () { showLightbox(lightboxIndex - 1); });
+    if (lightboxNext) lightboxNext.addEventListener("click", function () { showLightbox(lightboxIndex + 1); });
 
-    window.addEventListener("resize", update);
-    update();
+    if (lightbox) {
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showLightbox(lightboxIndex - 1);
+      if (e.key === "ArrowRight") showLightbox(lightboxIndex + 1);
+    });
   }
 
   /* ---------------- Contact form (front-end only) ---------------- */
 
   var form = document.querySelector(".contact-form");
   if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    form.addEventListener("submit", function () {
       var note = form.querySelector(".form-note");
       if (note) note.classList.add("is-visible");
-      form.reset();
+      /* Delay reset so the browser has already read the field values
+         into the mailto: submission before we clear them. */
+      setTimeout(function () { form.reset(); }, 300);
     });
   }
 
