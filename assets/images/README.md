@@ -7,14 +7,13 @@ HTML editing required.
 
 | Filename                     | Used for                                      | Status |
 |-------------------------------|------------------------------------------------|------------------|
-| `hero-1.jpg`                 | Homepage hero (single static image, no slideshow) | ✅ filled (render 14, aerial dusk) |
+| `hero-1.jpg`                 | Homepage hero (single static image, no slideshow) | ✅ filled (render 13, aerial day) |
 | `investor-1.jpg`             | Investor section image (single image)          | ✅ filled (render 09) |
 | `project-1.jpg`               | Project section image                          | ✅ filled (render 07) |
-| `aerial-1.jpg`                 | Full-width aerial/building photo below the Project section | ✅ filled (render 13, aerial day) |
+| `aerial-1.jpg`                 | Full-width aerial/building photo below the Project section | ✅ filled (render 23, street view day) |
 | `floorplan-1.png`             | Model House section — ground floor + upper floor drawing | ✅ filled (cleaned up: removed the "terasa..." note and the SPRAT/PRIZEMLJE area labels from the original scan) |
-| `gallery-1.jpg` … `gallery-10.jpg` | Gallery section (10 photos, day shots first then dusk/night) | ✅ filled (renders 05, 07, 09, 13, 23 = day; 06, 08, 10, 14, 24 = dusk, in that order) |
-| `location-1.jpg`, `location-2.jpg` | Small gallery in the Location section     | ✅ filled (renders 10, 24) |
-| `location-3.jpg`, `location-4.jpg` | Small gallery in the Location section     | ⬜ empty — good spot for real neighborhood/amenity photos |
+| `gallery-1.jpg` … `gallery-12.jpg` | Gallery section (12 photos, day shots first then dusk/night) | ✅ filled (renders 13, 05, 07, 09, 23, 025, 026 (Gemini edit, yellow car removed) = day; 14, 06, 08, 10, 24 = dusk, in that order) |
+| `location-satellite.jpg`      | Animated satellite view at the top of the Location section | ✅ filled (from `materials/Plac 2 putanja do centra.png`, green plot outline removed — the gold outline is drawn by the page) |
 
 Any file that's empty is fine to leave out — that spot will keep showing a
 dashed placeholder box with the expected filename until you add it.
@@ -33,31 +32,24 @@ tight, and wired into both the header and footer. To swap in a different
 version later, just replace `assets/images/logo.png` — no HTML changes
 needed.
 
-## Map
+## Location (satellite view)
 
-The Location section embeds a real, live Google Maps iframe (centered on
-Žička street, 43°37'32.9"N 20°52'57.2"E) with 6 custom numbered pins drawn
-on top: the house (gold, highlighted) plus the town center, the start of
-Šetalište Promenada, Zelena pijaca, Miraval Residences, and Vinarija Grabak.
-The 5 points of interest are approximate (geocoded from public sources),
-positioned using the same map projection Google uses so they line up with
-the map's *initial* view — if a visitor pans or zooms the map, the overlay
-pins will no longer track the new view (a known trade-off of overlaying
-markers on a plain iframe embed without the paid Google Maps JavaScript
-API). No API key is required for the current setup. To move a pin, edit its
-`data-lat`/`data-lon` in the `#gmapWrap` block in `index.html`; to change
-the map's center or default zoom, edit `data-center-lat` /
-`data-center-lon` / `data-zoom` there and the matching `z=` value in the
-iframe's `src`. Labels live in the `location.poi.*` keys in `js/i18n.js`.
+The Location section shows `location-satellite.jpg` with an animated overlay:
+the plot outline, the real walking route (OpenStreetMap routing, via the main
+road, ~1.2 km to Zelena pijaca) and numbered points (Grabak, Miraval Residences,
+Zelena pijaca, start of the promenade, Most ljubavi, Hotel Zepter). Everything is
+positioned in pixels of the 1600×672 source image (`--x` / `--y` in `index.html`);
+the image was georeferenced by fitting all OpenStreetMap streets onto it. The
+old Google Maps embed with pin overlays was removed.
 
 ## Contact form
 
-The contact form submits via a plain `mailto:` action (no backend, no
-account needed) — clicking "Send message" opens the visitor's own email
-app with the message pre-filled, addressed to gvinvestbg@gmail.com. This
-works everywhere with zero setup, but depends on the visitor having an
-email client configured, and some browsers handle `mailto:` form
-submissions inconsistently. If you'd prefer messages to submit silently
-in the background (no email client popup), that needs a form backend
-service (e.g. Formspree, Netlify Forms) — let me know if you want that
-wired in instead, and whether you already have a hosting provider picked.
+The contact form sends through **Web3Forms** (web3forms.com, free plan:
+250 messages/month). Messages are delivered to the email address the access
+key was created with; the key lives in a hidden `access_key` field in the form
+in `index.html` (it is public by design). The visitor's email is used as
+reply-to, so you can answer straight from your inbox. A hidden `botcheck`
+checkbox filters simple spam bots.
+
+The form was created with "localhost" as its website. When the site goes live,
+change that to the real domain in the Web3Forms dashboard; the key stays the same.

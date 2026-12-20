@@ -108,6 +108,20 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin-bottom: 14px;
 }
 
+.section-heading h2 .h2-sub {
+  display: block;
+  color: var(--color-gold-dark);
+}
+
+.lead {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 20px;
+}
+
 .section-heading .rule {
   width: 64px;
   height: 3px;
@@ -306,7 +320,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(44,46,51,0.55) 0%, rgba(44,46,51,0.35) 40%, rgba(44,46,51,0.75) 100%);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 50%, rgba(28,29,33,0.45) 0%, rgba(28,29,33,0) 100%),
+    linear-gradient(180deg, rgba(44,46,51,0.6) 0%, rgba(44,46,51,0.45) 40%, rgba(44,46,51,0.8) 100%);
   z-index: 1;
 }
 
@@ -315,13 +331,15 @@ ul { list-style: none; margin: 0; padding: 0; }
   z-index: 2;
   padding: 0 24px;
   max-width: 760px;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.45);
 }
 
 .hero-content .eyebrow {
   display: block;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 500;
   color: var(--color-gold);
   margin-bottom: 18px;
 }
@@ -334,8 +352,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .hero-content p {
-  color: rgba(255,255,255,0.85);
+  color: #fff;
   font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.hero-content .hero-note {
+  color: var(--color-gold);
+  font-weight: 500;
   margin-bottom: 34px;
 }
 
@@ -521,6 +545,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .highlight-text p { color: rgba(255,255,255,0.75); }
+.highlight-text .highlight-lead { color: #fff; }
 
 .highlight-text .btn-row { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
 
@@ -556,6 +581,105 @@ ul { list-style: none; margin: 0; padding: 0; }
 .modelhouse-cols .fact-icon svg { width: 21px; height: 21px; }
 .modelhouse-cols .fact-value { font-size: 23px; }
 .modelhouse-cols .fact-list li { padding: 22px 0; }
+
+.modelhouse-details {
+  max-width: 860px;
+  margin: 70px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.modelhouse-details h3 { font-size: clamp(26px, 3vw, 34px); }
+
+.check-list li {
+  position: relative;
+  padding: 10px 0 10px 34px;
+  color: var(--color-text-light);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.check-list li:last-child { border-bottom: none; }
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  transform: rotate(-45deg);
+}
+
+/* Ground / upper floor switch: the upper floor is lowered onto the ground floor */
+
+.floor-switch {
+  max-width: 1000px;
+  margin: 60px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.floor-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.floor-tabs button {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 30px;
+  border: 1px solid var(--color-navy);
+  background: transparent;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.floor-tabs button + button { border-left: none; }
+.floor-tabs button:hover { color: var(--color-gold-dark); }
+
+.floor-tabs button[aria-selected="true"] {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.floor-stage {
+  cursor: zoom-in;
+  position: relative;
+  aspect-ratio: 1280 / 800;
+  overflow: hidden;
+  background: #dcdcdc;
+}
+
+.floor-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floor-img--upper {
+  opacity: 0;
+  transform: translateY(-6%) scale(1.04);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.floor-switch[data-floor="upper"] .floor-img--upper {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor-img--upper { transform: none; transition: opacity 0.3s ease; }
+}
 
 /* ---------- Gallery ---------- */
 
@@ -658,89 +782,217 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* ---------- Location ---------- */
 
-.location-map {
-  background: #fff;
-  border: 1px solid var(--color-border);
-  padding: 28px;
-  margin-bottom: 50px;
+/* ---------- Animated satellite view ----------
+   Everything inside .sat-inner is positioned in source-image pixels (1600×672)
+   via --x / --y. The visible window (.sat-crop) is set by --cx/--cy/--cw/--ch,
+   so on small screens we can zoom in on the part between the plot and the center. */
+
+.sat-view {
+  /* desktop: cut the empty fields on the left so the plot sits near the left edge */
+  --cx: 540; --cy: 0; --cw: 1060; --ch: 672;
   position: relative;
   z-index: 1;
 }
 
-.gmap-wrap {
+.sat-crop {
   position: relative;
-  width: 100%;
-  height: 480px;
+  aspect-ratio: 1060 / 672;
   overflow: hidden;
-  background: var(--color-bg-alt);
+  background: #1d2a1c;
+  box-shadow: 0 24px 60px rgba(28, 29, 33, 0.25);
 }
 
-.gmap-wrap iframe {
+.sat-inner {
+  position: absolute;
+  width: calc(1600 / var(--cw) * 100%);
+  height: calc(672 / var(--ch) * 100%);
+  left: calc(var(--cx) / var(--cw) * -100%);
+  top: calc(var(--cy) / var(--ch) * -100%);
+}
+
+.sat-inner img,
+.sat-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+  display: block;
 }
 
-.gmap-pin {
+/* soft vignette so the gold reads clearly on the busy satellite image */
+.sat-crop::after {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border-radius: 50%;
-  background: var(--color-navy);
-  color: #fff;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 13px;
-  z-index: 2;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 85% at 55% 45%, rgba(20, 21, 24, 0) 40%, rgba(20, 21, 24, 0.45) 100%);
   pointer-events: none;
 }
 
-.gmap-pin--home {
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  background: var(--color-gold);
-  color: var(--color-navy);
-  border-width: 3px;
-  font-size: 16px;
-  z-index: 3;
-  box-shadow: 0 0 0 8px rgba(198,166,100,0.3), 0 2px 10px rgba(0,0,0,0.35);
+.sat-plot {
+  fill: rgba(198, 166, 100, 0.28);
+  stroke: var(--color-gold);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 6px rgba(198, 166, 100, 0.9));
 }
 
-@media (max-width: 600px) {
-  .gmap-wrap { height: 360px; }
+.sat-route-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
 
-.location-legend {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 20px 0 0;
-  border-top: 1px solid var(--color-border);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px 24px;
+.sat-route,
+.sat-route-shadow {
+  fill: none;
+  stroke-linecap: round;
 }
 
-@media (max-width: 700px) {
-  .location-legend { grid-template-columns: repeat(2, 1fr); }
+.sat-route { stroke: var(--color-gold); stroke-width: 5; stroke-dasharray: 2 13; stroke-linejoin: round; }
+.sat-route-shadow { stroke: rgba(20, 21, 24, 0.55); stroke-width: 11; stroke-linejoin: round; }
+
+.sat-marker,
+.sat-chip {
+  position: absolute;
+  left: calc(var(--x) / 1600 * 100%);
+  top: calc(var(--y) / 672 * 100%);
+  z-index: 1;
 }
 
-.location-legend li {
+.sat-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  border: 2px solid var(--color-gold);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--color-text-light);
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.sat-marker--home .sat-dot {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: var(--color-gold);
+  border-color: #fff;
+}
+
+/* pulsing ring around the plot */
+.sat-marker--home .sat-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  animation: sat-pulse 2.2s ease-out infinite;
+}
+
+@keyframes sat-pulse {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.sat-label {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 5px 12px;
+  background: rgba(28, 29, 33, 0.85);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  border-left: 2px solid var(--color-gold);
+  backdrop-filter: blur(4px);
+}
+
+.sat-label--left { left: auto; right: 22px; border-left: none; border-right: 2px solid var(--color-gold); }
+.sat-label--below { left: 50%; top: 24px; transform: translateX(-50%); border-left: none; border-top: 2px solid var(--color-gold); }
+.sat-label--below-left { left: auto; right: -20px; top: 24px; transform: none; border-left: none; border-top: 2px solid var(--color-gold); }
+.sat-label--above { left: 50%; top: auto; bottom: 24px; transform: translateX(-50%); border-left: none; border-bottom: 2px solid var(--color-gold); }
+.sat-chip.sat-chip--below { transform: none; }  /* anchored by its top-left corner, below-right of the route end */
+
+.sat-label--home {
+  /* below the plot (open fields), so the route heading north stays visible */
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+  border: none;
+}
+
+.sat-chip {
+  transform: translate(0, -100%);
+  white-space: nowrap;
+  padding: 8px 16px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sat-legend {
+  display: none;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.sat-legend li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--color-text-light); }
+
+/* Start state + timeline. Only applied when JS runs, so without JS the final picture shows. */
+.js .sat-view .sat-plot { stroke-dashoffset: 1; fill: rgba(198, 166, 100, 0); transition: stroke-dashoffset 1.4s ease 0.3s, fill 0.8s ease 1.5s; }
+.js .sat-view .sat-route-reveal { stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.25, 1) 1.3s; }
+.js .sat-view .sat-marker,
+.js .sat-view .sat-chip { opacity: 0; transition: opacity 0.5s ease var(--d, 0s), margin-top 0.5s ease var(--d, 0s); margin-top: 10px; }
+
+.js .sat-view.is-live .sat-plot { stroke-dashoffset: 0; fill: rgba(198, 166, 100, 0.28); }
+.js .sat-view.is-live .sat-route-reveal { stroke-dashoffset: 0; }
+.js .sat-view.is-live .sat-marker,
+.js .sat-view.is-live .sat-chip { opacity: 1; margin-top: 0; }
+
+@media (max-width: 860px) {
+  /* zoom in on the strip between the plot and the town center */
+  .sat-view { --cx: 630; --cy: 90; --cw: 970; --ch: 582; }
+  .sat-crop { aspect-ratio: 970 / 582; }
+  .sat-label:not(.sat-label--home) { display: none; }
+  .sat-label--home { font-size: 13px; padding: 3px 8px; top: 14px; }
+  .sat-dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }
+  .sat-chip { font-size: 12px; padding: 5px 10px; transform: translate(0, -100%); }
+  .sat-legend { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sat-view .sat-plot,
+  .js .sat-view .sat-route-reveal,
+  .js .sat-view .sat-marker,
+  .js .sat-view .sat-chip { transition: none; }
+  .sat-marker--home .sat-dot::after { animation: none; }
 }
 
 .legend-dot {
@@ -768,18 +1020,15 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin: 18px 0 0;
 }
 
-.location-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 50px;
+.location-subheading {
+  font-size: clamp(26px, 3vw, 34px);
+  text-align: center;
+  margin: 60px 0 30px;
   position: relative;
   z-index: 1;
 }
 
-@media (max-width: 700px) {
-  .location-gallery { grid-template-columns: repeat(2, 1fr); }
-}
+.location-text { align-items: start; }
 
 /* ---------- Contact ---------- */
 
@@ -874,6 +1123,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .form-note.is-visible { display: block; }
+.form-note--error { color: #b3261e; }
+
+.form-botcheck { display: none; }
+
+.contact-form button[disabled] { opacity: 0.6; cursor: wait; }
 
 /* ---------- Footer ---------- */
 

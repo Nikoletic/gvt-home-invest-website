@@ -8,38 +8,6 @@
   var STORAGE_KEY = "gvt-lang";
   var htmlEl = document.documentElement;
 
-  /* ---------------- Location map pin overlay ---------------- */
-  /* Positions custom pins over the Google Maps embed using the same
-     Web Mercator projection Google uses, so pins line up with the map's
-     initial center/zoom (positions will drift if the visitor pans/zooms). */
-
-  (function () {
-    var wrap = document.getElementById("gmapWrap");
-    if (!wrap) return;
-
-    var zoom = parseFloat(wrap.getAttribute("data-zoom")) || 15;
-    var centerLat = parseFloat(wrap.getAttribute("data-center-lat"));
-    var centerLon = parseFloat(wrap.getAttribute("data-center-lon"));
-
-    function project(lat, lon) {
-      var siny = Math.min(Math.max(Math.sin(lat * Math.PI / 180), -0.9999), 0.9999);
-      var worldSize = 256 * Math.pow(2, zoom);
-      var x = worldSize * (0.5 + lon / 360);
-      var y = worldSize * (0.5 - Math.log((1 + siny) / (1 - siny)) / (4 * Math.PI));
-      return { x: x, y: y };
-    }
-
-    var center = project(centerLat, centerLon);
-
-    wrap.querySelectorAll(".gmap-pin").forEach(function (pin) {
-      var lat = parseFloat(pin.getAttribute("data-lat"));
-      var lon = parseFloat(pin.getAttribute("data-lon"));
-      var p = project(lat, lon);
-      pin.style.left = "calc(50% + " + (p.x - center.x) + "px)";
-      pin.style.top = "calc(50% + " + (p.y - center.y) + "px)";
-    });
-  })();
-
   /* ---------------- Language switching ---------------- */
 
   function detectDefaultLang() {
@@ -117,6 +85,20 @@
     }
   });
 
+  /* ---------------- Ground / upper floor switch ---------------- */
+
+  document.querySelectorAll(".floor-switch").forEach(function (sw) {
+    var buttons = sw.querySelectorAll("[data-floor-btn]");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sw.setAttribute("data-floor", btn.getAttribute("data-floor-btn"));
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+      });
+    });
+  });
+
   /* ---------------- Gallery scroll arrows ---------------- */
 
   var gallery = document.querySelector(".photo-gallery");
@@ -136,25 +118,27 @@
     });
   }
 
-  /* ---------------- Gallery lightbox ---------------- */
+  /* ---------------- Lightbox (gallery + floor images) ---------------- */
 
-  if (gallery) {
-    var galleryImgs = Array.prototype.slice.call(gallery.querySelectorAll(".img-frame img"));
-    var lightbox = document.getElementById("lightbox");
-    var lightboxImg = lightbox ? lightbox.querySelector(".lightbox-img") : null;
-    var lightboxClose = lightbox ? lightbox.querySelector(".lightbox-close") : null;
-    var lightboxPrev = lightbox ? lightbox.querySelector(".lightbox-prev") : null;
-    var lightboxNext = lightbox ? lightbox.querySelector(".lightbox-next") : null;
+  var lightbox = document.getElementById("lightbox");
+
+  if (lightbox) {
+    var lightboxImg = lightbox.querySelector(".lightbox-img");
+    var lightboxClose = lightbox.querySelector(".lightbox-close");
+    var lightboxPrev = lightbox.querySelector(".lightbox-prev");
+    var lightboxNext = lightbox.querySelector(".lightbox-next");
+    var lightboxSet = [];
     var lightboxIndex = 0;
 
     function showLightbox(i) {
-      lightboxIndex = (i + galleryImgs.length) % galleryImgs.length;
-      lightboxImg.src = galleryImgs[lightboxIndex].currentSrc || galleryImgs[lightboxIndex].src;
-      lightboxImg.alt = galleryImgs[lightboxIndex].alt || "";
+      lightboxIndex = (i + lightboxSet.length) % lightboxSet.length;
+      lightboxImg.src = lightboxSet[lightboxIndex].currentSrc || lightboxSet[lightboxIndex].src;
+      lightboxImg.alt = lightboxSet[lightboxIndex].alt || "";
     }
 
-    function openLightbox(i) {
-      if (!lightbox || !galleryImgs.length) return;
+    function openLightbox(set, i) {
+      if (!set.length) return;
+      lightboxSet = set;
       showLightbox(i);
       lightbox.classList.add("is-open");
       document.body.style.overflow = "hidden";
@@ -165,39 +149,99 @@
       document.body.style.overflow = "";
     }
 
-    galleryImgs.forEach(function (img, i) {
-      img.addEventListener("click", function () { openLightbox(i); });
+    if (gallery) {
+      var galleryImgs = Array.prototype.slice.call(gallery.querySelectorAll(".img-frame img"));
+      galleryImgs.forEach(function (img, i) {
+        img.addEventListener("click", function () { openLightbox(galleryImgs, i); });
+      });
+    }
+
+    // Floor switch: open the floor currently shown; arrows flip between floors
+    document.querySelectorAll(".floor-switch").forEach(function (sw) {
+      var floorImgs = [sw.querySelector(".floor-img--ground"), sw.querySelector(".floor-img--upper")];
+      sw.querySelector(".floor-stage").addEventListener("click", function () {
+        openLightbox(floorImgs, sw.getAttribute("data-floor") === "upper" ? 1 : 0);
+      });
     });
 
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
     if (lightboxPrev) lightboxPrev.addEventListener("click", function () { showLightbox(lightboxIndex - 1); });
     if (lightboxNext) lightboxNext.addEventListener("click", function () { showLightbox(lightboxIndex + 1); });
 
-    if (lightbox) {
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-    }
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
 
     document.addEventListener("keydown", function (e) {
-      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      if (!lightbox.classList.contains("is-open")) return;
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") showLightbox(lightboxIndex - 1);
       if (e.key === "ArrowRight") showLightbox(lightboxIndex + 1);
     });
   }
 
-  /* ---------------- Contact form (front-end only) ---------------- */
+  /* ---------------- Contact form (Web3Forms) ---------------- */
 
   var form = document.querySelector(".contact-form");
-  if (form) {
-    form.addEventListener("submit", function () {
-      var note = form.querySelector(".form-note");
-      if (note) note.classList.add("is-visible");
-      /* Delay reset so the browser has already read the field values
-         into the mailto: submission before we clear them. */
-      setTimeout(function () { form.reset(); }, 300);
+  if (form && window.fetch) {
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var sentNote = form.querySelector(".form-note--sent");
+    var errorNote = form.querySelector(".form-note--error");
+
+    function t(key) {
+      var dict = translations[htmlEl.getAttribute("lang") === "sr" ? "sr" : "en"];
+      return dict[key];
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sentNote.classList.remove("is-visible");
+      errorNote.classList.remove("is-visible");
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("contact.form.sending");
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) { data[key] = value; });
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (!json.success) throw new Error(json.message || "Send failed");
+          form.reset();
+          sentNote.classList.add("is-visible");
+        })
+        .catch(function () {
+          errorNote.classList.add("is-visible");
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t("contact.form.submit");
+        });
     });
+  }
+
+  /* ---------------- Animated satellite view ---------------- */
+
+  // Plays once, when most of the view is on screen (timeline lives in CSS)
+  var satView = document.getElementById("satView");
+  if (satView) {
+    if ("IntersectionObserver" in window) {
+      var satObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            satView.classList.add("is-live");
+            satObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.55 });
+      satObserver.observe(satView);
+    } else {
+      satView.classList.add("is-live");
+    }
   }
 
   /* ---------------- Scroll reveal ---------------- */
