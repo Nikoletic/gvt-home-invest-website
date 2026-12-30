@@ -7,11 +7,11 @@ HTML editing required.
 
 | Filename                     | Used for                                      | Status |
 |-------------------------------|------------------------------------------------|------------------|
-| `hero-1.jpg`                 | Homepage hero (single static image, no slideshow) | ✅ filled (render 13, aerial day) |
+| `hero-1.jpg`                 | Homepage hero (single static image, no slideshow) | ✅ filled (render 14, aerial dusk) |
 | `investor-1.jpg`             | Investor section image (single image)          | ✅ filled (render 09) |
 | `project-1.jpg`               | Project section image                          | ✅ filled (render 07) |
 | `aerial-1.jpg`                 | Full-width aerial/building photo below the Project section | ✅ filled (render 23, street view day) |
-| `floorplan-1.png`             | Model House section — ground floor + upper floor drawing | ✅ filled (cleaned up: removed the "terasa..." note and the SPRAT/PRIZEMLJE area labels from the original scan) |
+| `floorplan-1.png`             | Model House section — ground floor + upper floor drawing | ✅ filled (rendered from `materials/0 - OSNOVA TIPSKE KUCE _A4.pdf`, cropped to the drawing, 1400×2700) |
 | `gallery-1.jpg` … `gallery-12.jpg` | Gallery section (12 photos, day shots first then dusk/night) | ✅ filled (renders 13, 05, 07, 09, 23, 025, 026 (Gemini edit, yellow car removed) = day; 14, 06, 08, 10, 24 = dusk, in that order) |
 | `location-satellite.jpg`      | Animated satellite view at the top of the Location section | ✅ filled (from `materials/Plac 2 putanja do centra.png`, green plot outline removed — the gold outline is drawn by the page) |
 

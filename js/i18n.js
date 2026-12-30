@@ -48,7 +48,7 @@ const translations = {
 
     "highlight.p0": "Forget overcrowded apartment buildings, noisy hallways and parking problems. Here you are buying more than square meters – you are buying freedom, your own yard for your children and grandchildren, the scent of greenery and your morning coffee on your own terrace.",
     "highlight.p1": "The Vrnjačka Residence project is a carefully designed residential complex, created in collaboration with a renowned team of architects, with an emphasis on functional layouts, natural light and everyday comfort — surrounded by the nature, peace and quiet of Vrnjačka Banja.",
-    "highlight.p2": "Each house has a net floor area of 100 m². The ground floor includes a hallway, kitchen, dining area and a living room opening onto a spacious terrace, a bathroom, one bedroom and a storage room under the stairs. The upper floor comprises a hallway, two bedrooms and a bathroom. Every house is built with full attention to detail, space optimization and energy efficiency, using premium materials, offering future owners a modern, comfortable and lasting home.",
+    "highlight.p2": "Every house is built with full attention to detail, space optimization and energy efficiency, using premium materials, offering future owners a modern, comfortable and lasting home.",
     "highlight.cta1": "Learn more",
     "highlight.cta2": "Model house",
 
@@ -93,7 +93,7 @@ const translations = {
     "location.sat.route": "≈ 1.2 km · approx. 16 min on foot",
     "location.sat.note": "Satellite image. The route shows the actual walking path along the main road.",
     "location.subheading": "Surrounded by nature, just steps from town.",
-    "location.p1": "The Vrnjačka Residence project is being built at a location just 950 m from the pedestrian zone in the center of Vrnjačka Banja, its exclusive hotels and the green market. The location offers everyday convenience, is well connected to the rest of the town, and is surrounded by lush greenery and family homes. It gives you a complete sense of privacy and security, without feeling cut off from the spa town’s amenities.",
+    "location.p1": "The Vrnjačka Residence project is being built at a location just 1,200 m from the pedestrian zone in the center of Vrnjačka Banja, its exclusive hotels and the green market. The location offers everyday convenience, is well connected to the rest of the town, and is surrounded by lush greenery and family homes. It gives you a complete sense of privacy and security, without feeling cut off from the spa town’s amenities.",
     "location.p2": "The plot is sunny and flat, perfect for carefree play for children or gentle walks for retirees. Not far from the plot is the Grabak winery, with open-air swimming pools that are available to residents during the summer.",
     "location.p3": "Its proximity to the center of Vrnjačka Banja, its natural surroundings and a lively neighborhood make this one of the most attractive locations for a community of this kind.",
 
@@ -108,7 +108,7 @@ const translations = {
     "contact.form.submit": "Send message",
     "contact.form.sending": "Sending…",
     "contact.form.sent": "Thank you — your message has been sent. We will get back to you soon.",
-    "contact.form.error": "Sorry, the message could not be sent. Please try again, or email us at gvinvestbg@gmail.com.",
+    "contact.form.error": "Sorry, the message could not be sent. Please try again, or email us at gvthinvest@gmail.com.",
 
     "footer.address_line1": "GVT Home Invest",
     "footer.address_line2": "Ustanička 171",
@@ -158,7 +158,7 @@ const translations = {
 
     "highlight.p0": "Zaboravite na prenaseljene stambene zgrade, buku u hodnicima i problem sa parkingom. Ovde kupujete više od kvadrata – kupujete slobodu, sopstveno dvorište za decu i unuke, miris zelenila i jutarnju kafu na sopstvenoj terasi.",
     "highlight.p1": "Projekat Vrnjačka Residence predstavlja pažljivo osmišljen stambeni kompleks, rađen u saradnji sa renomiranim timom arhitekata, sa naglaskom na funkcionalne rasporede, prirodno osvetljenje i svakodnevni komfor, okružen prirodom, mirom i tišinom Vrnjačke Banje.",
-    "highlight.p2": "Svaka kuća je neto površine 100 m². U prizemlju sadrži hodnik, kuhinju, trpezariju i dnevnu sobu sa izlazom na prostranu terasu, kupatilo, jednu spavaću sobu i ostavu ispod stepeništa. Sprat čini hodnik, dve spavaće sobe i kupatilo. Svaka kuća izgrađena je uz punu pažnju na detalje, optimizaciju prostora, energetsku efikasnost i uz korišćenje premium materijala, pružajući budućim vlasnicima savremen, udoban i trajan dom.",
+    "highlight.p2": "Svaka kuća izgrađena je uz punu pažnju na detalje, optimizaciju prostora, energetsku efikasnost i uz korišćenje premium materijala, pružajući budućim vlasnicima savremen, udoban i trajan dom.",
     "highlight.cta1": "Saznajte više",
     "highlight.cta2": "Uzorna kuća",
 
@@ -203,7 +203,7 @@ const translations = {
     "location.sat.route": "≈ 1,2 km · oko 16 min pešice",
     "location.sat.note": "Satelitski snimak. Ruta prikazuje stvarni pešački put glavnom ulicom.",
     "location.subheading": "Okruženi prirodom, a na korak od grada.",
-    "location.p1": "Projekat Vrnjačka Residence gradi se na lokaciji koja je udaljena 950 m od pešačke zone u centru Vrnjačke Banje, ekskluzivnih hotela i zelene pijace. Lokacija pruža svakodnevnu funkcionalnost, odlično je povezana sa ostatkom grada i okružena bogatim zelenilom i porodičnim kućama. Pruža vam potpuni osećaj privatnosti i bezbednosti, bez osećaja izolovanosti od banjske infrastrukture.",
+    "location.p1": "Projekat Vrnjačka Residence gradi se na lokaciji koja je udaljena 1200 m od pešačke zone u centru Vrnjačke Banje, ekskluzivnih hotela i zelene pijace. Lokacija pruža svakodnevnu funkcionalnost, odlično je povezana sa ostatkom grada i okružena bogatim zelenilom i porodičnim kućama. Pruža vam potpuni osećaj privatnosti i bezbednosti, bez osećaja izolovanosti od banjske infrastrukture.",
     "location.p2": "Plac je osunčan i ravan, savršen za bezbrižnu igru dece ili lagane šetnje penzionera. Nedaleko od placa nalazi se vinarija „Grabak“ koja poseduje bazene za kupanje otvorenog tipa, koji su tokom letnjih dana dostupni stanarima.",
     "location.p3": "Blizina centru Vrnjačke Banje, prirodno okruženje i živo susedstvo čine ovu lokaciju jednom od najatraktivnijih za izgradnju ovakvog tipa naselja.",
 
@@ -218,7 +218,7 @@ const translations = {
     "contact.form.submit": "Pošaljite poruku",
     "contact.form.sending": "Slanje…",
     "contact.form.sent": "Hvala — Vaša poruka je poslata. Javićemo Vam se uskoro.",
-    "contact.form.error": "Nažalost, poruka nije poslata. Pokušajte ponovo ili nam pišite na gvinvestbg@gmail.com.",
+    "contact.form.error": "Nažalost, poruka nije poslata. Pokušajte ponovo ili nam pišite na gvthinvest@gmail.com.",
 
     "footer.address_line1": "GVT Home Invest",
     "footer.address_line2": "Ustanička 171",

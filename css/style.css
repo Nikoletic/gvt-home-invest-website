@@ -568,7 +568,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .modelhouse-frame {
-  max-width: 640px;
+  max-width: 520px;  /* the plan is tall (1400×2700), keep it about as high as the facts column */
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -841,7 +841,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sat-route-reveal {
   fill: none;
   stroke: #fff;
-  stroke-width: 14;
+  stroke-width: 22;  /* must cover the shadow stroke below */
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
@@ -854,8 +854,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   stroke-linecap: round;
 }
 
-.sat-route { stroke: var(--color-gold); stroke-width: 5; stroke-dasharray: 2 13; stroke-linejoin: round; }
-.sat-route-shadow { stroke: rgba(20, 21, 24, 0.55); stroke-width: 11; stroke-linejoin: round; }
+.sat-route { stroke: #ffc928; stroke-width: 9; stroke-dasharray: 12 18; stroke-linejoin: round; }  /* bright amber, long dashes: reads clearly on the satellite image */
+.sat-route-shadow { stroke: rgba(20, 21, 24, 0.7); stroke-width: 17; stroke-linejoin: round; }
 
 .sat-marker,
 .sat-chip {
