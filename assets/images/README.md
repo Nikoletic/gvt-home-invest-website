@@ -36,7 +36,7 @@ needed.
 
 The Location section shows `location-satellite.jpg` with an animated overlay:
 the plot outline, the real walking route (OpenStreetMap routing, via the main
-road, ~1.2 km to Zelena pijaca) and numbered points (Grabak, Miraval Residences,
+road to Zelena pijaca, labelled "900 m · 12 min" as the client asked) and numbered points (Grabak, Miraval Residences,
 Zelena pijaca, start of the promenade, Most ljubavi, Hotel Zepter). Everything is
 positioned in pixels of the 1600×672 source image (`--x` / `--y` in `index.html`);
 the image was georeferenced by fitting all OpenStreetMap streets onto it. The

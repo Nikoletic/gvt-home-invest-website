@@ -14,11 +14,15 @@
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (saved === "en" || saved === "sr") return saved;
-    return navigator.language && navigator.language.toLowerCase().indexOf("sr") === 0 ? "sr" : "en";
+    /* Serbian unless the visitor picked English (remembered above). Not keyed to
+       the browser language on purpose: search engines crawl with an English
+       browser, and the site has to be indexed in Serbian. */
+    return "sr";
   }
 
   function applyLang(lang) {
     var dict = translations[lang] || translations.en;
+    if (dict["meta.title"]) document.title = dict["meta.title"];
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -98,6 +102,22 @@
       });
     });
   });
+
+  /* ---------------- Gallery: load all photos once it comes near ---------------- */
+  /* Gallery images are lazy so they don't slow the first screen, but browsers
+     only fetch lazy images in a sideways scroller when they become visible, which
+     would flash empty frames while swiping. So when the gallery is about to come
+     into view, switch them all to eager loading. */
+
+  var galleryEl = document.querySelector(".photo-gallery");
+  if (galleryEl && "IntersectionObserver" in window) {
+    var galleryLoader = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      galleryEl.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = "eager"; });
+      galleryLoader.disconnect();
+    }, { rootMargin: "800px 0px" });
+    galleryLoader.observe(galleryEl);
+  }
 
   /* ---------------- Gallery scroll arrows ---------------- */
 

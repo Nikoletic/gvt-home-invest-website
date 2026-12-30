@@ -7,6 +7,7 @@
 
 const translations = {
   en: {
+    "meta.title": "Houses for sale in Vrnjačka Banja | Vrnjačka Residence",
     "nav.home": "Home",
     "nav.investor": "Investor",
     "nav.project": "Project",
@@ -90,10 +91,10 @@ const translations = {
     "location.poi.home": "Our location",
     "location.poi.bridge": "Most ljubavi (Bridge of Love)",
     "location.poi.zepter": "Zepter Hotel",
-    "location.sat.route": "≈ 1.2 km · approx. 16 min on foot",
+    "location.sat.route": "900 m · approx. 12 min on foot",
     "location.sat.note": "Satellite image. The route shows the actual walking path along the main road.",
     "location.subheading": "Surrounded by nature, just steps from town.",
-    "location.p1": "The Vrnjačka Residence project is being built at a location just 1,200 m from the pedestrian zone in the center of Vrnjačka Banja, its exclusive hotels and the green market. The location offers everyday convenience, is well connected to the rest of the town, and is surrounded by lush greenery and family homes. It gives you a complete sense of privacy and security, without feeling cut off from the spa town’s amenities.",
+    "location.p1": "The Vrnjačka Residence project is being built at a location just 900 m from the pedestrian zone in the center of Vrnjačka Banja, its exclusive hotels and the green market. The location offers everyday convenience, is well connected to the rest of the town, and is surrounded by lush greenery and family homes. It gives you a complete sense of privacy and security, without feeling cut off from the spa town’s amenities.",
     "location.p2": "The plot is sunny and flat, perfect for carefree play for children or gentle walks for retirees. Not far from the plot is the Grabak winery, with open-air swimming pools that are available to residents during the summer.",
     "location.p3": "Its proximity to the center of Vrnjačka Banja, its natural surroundings and a lively neighborhood make this one of the most attractive locations for a community of this kind.",
 
@@ -117,6 +118,7 @@ const translations = {
   },
 
   sr: {
+    "meta.title": "Kuće na prodaju u Vrnjačkoj Banji | Vrnjačka Residence",
     "nav.home": "Početna",
     "nav.investor": "Investitor",
     "nav.project": "Projekat",
@@ -200,10 +202,10 @@ const translations = {
     "location.poi.home": "Naša lokacija",
     "location.poi.bridge": "Most ljubavi",
     "location.poi.zepter": "Hotel Zepter",
-    "location.sat.route": "≈ 1,2 km · oko 16 min pešice",
+    "location.sat.route": "900 m · oko 12 min pešice",
     "location.sat.note": "Satelitski snimak. Ruta prikazuje stvarni pešački put glavnom ulicom.",
     "location.subheading": "Okruženi prirodom, a na korak od grada.",
-    "location.p1": "Projekat Vrnjačka Residence gradi se na lokaciji koja je udaljena 1200 m od pešačke zone u centru Vrnjačke Banje, ekskluzivnih hotela i zelene pijace. Lokacija pruža svakodnevnu funkcionalnost, odlično je povezana sa ostatkom grada i okružena bogatim zelenilom i porodičnim kućama. Pruža vam potpuni osećaj privatnosti i bezbednosti, bez osećaja izolovanosti od banjske infrastrukture.",
+    "location.p1": "Projekat Vrnjačka Residence gradi se na lokaciji koja je udaljena 900 m od pešačke zone u centru Vrnjačke Banje, ekskluzivnih hotela i zelene pijace. Lokacija pruža svakodnevnu funkcionalnost, odlično je povezana sa ostatkom grada i okružena bogatim zelenilom i porodičnim kućama. Pruža vam potpuni osećaj privatnosti i bezbednosti, bez osećaja izolovanosti od banjske infrastrukture.",
     "location.p2": "Plac je osunčan i ravan, savršen za bezbrižnu igru dece ili lagane šetnje penzionera. Nedaleko od placa nalazi se vinarija „Grabak“ koja poseduje bazene za kupanje otvorenog tipa, koji su tokom letnjih dana dostupni stanarima.",
     "location.p3": "Blizina centru Vrnjačke Banje, prirodno okruženje i živo susedstvo čine ovu lokaciju jednom od najatraktivnijih za izgradnju ovakvog tipa naselja.",
 
