@@ -38,6 +38,7 @@ body {
 }
 
 h1, h2, h3, h4 {
+  line-height: 1.2;
   font-family: var(--font-heading);
   color: var(--color-navy);
   margin: 0 0 16px;
@@ -269,7 +270,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   background: #fff;
 }
 
-@media (max-width: 860px) {
+/* The full menu needs ~1000px; below that (small laptops, or any screen
+   zoomed in to 150–200%) switch to the hamburger menu so nothing collides. */
+@media (max-width: 1024px) {
   .main-nav {
     position: fixed;
     top: var(--header-height);
@@ -280,6 +283,8 @@ ul { list-style: none; margin: 0; padding: 0; }
     align-items: flex-start;
     padding: 24px;
     gap: 18px;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
     transform: translateY(-120%);
     opacity: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
@@ -288,12 +293,31 @@ ul { list-style: none; margin: 0; padding: 0; }
   .nav-toggle { display: flex; }
 }
 
+@media (max-width: 640px) {
+  :root { --header-height: 64px; }
+  .site-header.is-scrolled { height: 58px; }
+  .logo img { height: 48px; }
+  .site-header.is-scrolled .logo img { height: 42px; }
+  .site-header .logo { margin-left: -10px; }
+  .logo-text { font-size: 18px; margin-left: 6px; }
+  .header-right { gap: 12px; }
+  .lang-switch { gap: 0; }
+  .lang-switch button { padding: 5px 9px; }
+}
+
+@media (max-width: 360px) {
+  .logo-text { font-size: 16px; }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 560px;
+  /* at least one screen tall, but allowed to grow: when the page is zoomed in
+     the text needs more room than the screen and must never be cut off */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 32px) 0 96px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -374,6 +398,12 @@ ul { list-style: none; margin: 0; padding: 0; }
   letter-spacing: 2px;
   text-transform: uppercase;
   opacity: 0.8;
+}
+
+/* short windows (landscape phones, zoomed-in laptops): no room for the cue */
+@media (max-height: 620px) {
+  .scroll-cue { display: none; }
+  .hero { padding-bottom: 48px; }
 }
 
 /* ---------- Image placeholder frames ---------- */
@@ -788,18 +818,29 @@ ul { list-style: none; margin: 0; padding: 0; }
    so on small screens we can zoom in on the part between the plot and the center. */
 
 .sat-view {
-  /* desktop: cut the empty fields on the left so the plot sits near the left edge */
-  --cx: 540; --cy: 0; --cw: 1060; --ch: 672;
   position: relative;
   z-index: 1;
+  /* the overlay is sized from this box's width (container query units), so
+     labels and dots shrink and grow together with the image — zooming the
+     page never changes the composition */
+  container-type: inline-size;
+  container-name: sat;
 }
 
 .sat-crop {
+  /* desktop: cut the empty fields on the left so the plot sits near the left edge */
+  --cx: 540; --cy: 0; --cw: 1060; --ch: 672;
+  /* --s = one "design pixel": the overlay was laid out on a 1152px-wide map */
+  --s: 1px;
   position: relative;
   aspect-ratio: 1060 / 672;
   overflow: hidden;
   background: #1d2a1c;
   box-shadow: 0 24px 60px rgba(28, 29, 33, 0.25);
+}
+
+@supports (width: 1cqw) {
+  .sat-crop { --s: calc(100cqw / 1152); }
 }
 
 .sat-inner {
@@ -869,16 +910,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   position: absolute;
   left: 0;
   top: 0;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
+  width: calc(28 * var(--s));
+  height: calc(28 * var(--s));
+  margin: calc(-14 * var(--s)) 0 0 calc(-14 * var(--s));
   border-radius: 50%;
   background: var(--color-navy);
   border: 2px solid var(--color-gold);
   color: #fff;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 14px;
+  font-size: calc(14 * var(--s));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -886,9 +927,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .sat-marker--home .sat-dot {
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
+  width: calc(18 * var(--s));
+  height: calc(18 * var(--s));
+  margin: calc(-9 * var(--s)) 0 0 calc(-9 * var(--s));
   background: var(--color-gold);
   border-color: #fff;
 }
@@ -911,34 +952,34 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sat-label {
   position: absolute;
   top: 0;
-  left: 22px;
+  left: calc(22 * var(--s));
   transform: translateY(-50%);
   white-space: nowrap;
-  padding: 5px 12px;
+  padding: calc(5 * var(--s)) calc(12 * var(--s));
   background: rgba(28, 29, 33, 0.85);
   color: #fff;
-  font-size: 13px;
+  font-size: calc(13 * var(--s));
   line-height: 1.3;
   border-left: 2px solid var(--color-gold);
   backdrop-filter: blur(4px);
 }
 
-.sat-label--left { left: auto; right: 22px; border-left: none; border-right: 2px solid var(--color-gold); }
-.sat-label--below { left: 50%; top: 24px; transform: translateX(-50%); border-left: none; border-top: 2px solid var(--color-gold); }
-.sat-label--below-left { left: auto; right: -20px; top: 24px; transform: none; border-left: none; border-top: 2px solid var(--color-gold); }
-.sat-label--above { left: 50%; top: auto; bottom: 24px; transform: translateX(-50%); border-left: none; border-bottom: 2px solid var(--color-gold); }
+.sat-label--left { left: auto; right: calc(22 * var(--s)); border-left: none; border-right: 2px solid var(--color-gold); }
+.sat-label--below { left: 50%; top: calc(24 * var(--s)); transform: translateX(-50%); border-left: none; border-top: 2px solid var(--color-gold); }
+.sat-label--below-left { left: auto; right: calc(-20 * var(--s)); top: calc(24 * var(--s)); transform: none; border-left: none; border-top: 2px solid var(--color-gold); }
+.sat-label--above { left: 50%; top: auto; bottom: calc(24 * var(--s)); transform: translateX(-50%); border-left: none; border-bottom: 2px solid var(--color-gold); }
 .sat-chip.sat-chip--below { transform: none; }  /* anchored by its top-left corner, below-right of the route end */
 
 .sat-label--home {
   /* below the plot (open fields), so the route heading north stays visible */
   left: 50%;
-  top: 18px;
+  top: calc(18 * var(--s));
   transform: translateX(-50%);
   background: var(--color-gold);
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 17px;
+  font-size: calc(17 * var(--s));
   letter-spacing: 1px;
   border: none;
 }
@@ -946,11 +987,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sat-chip {
   transform: translate(0, -100%);
   white-space: nowrap;
-  padding: 8px 16px;
+  padding: calc(8 * var(--s)) calc(16 * var(--s));
   background: var(--color-gold);
   color: var(--color-navy);
   font-weight: 600;
-  font-size: 15px;
+  font-size: calc(15 * var(--s));
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
@@ -965,6 +1006,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .sat-legend li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--color-text-light); }
 
+.sat-legend-route { grid-column: 1 / -1; font-weight: 600; color: var(--color-navy) !important; }
+.legend-route { flex: 0 0 26px; height: 0; border-top: 4px dashed #e0a800; }
+
 /* Start state + timeline. Only applied when JS runs, so without JS the final picture shows. */
 .js .sat-view .sat-plot { stroke-dashoffset: 1; fill: rgba(198, 166, 100, 0); transition: stroke-dashoffset 1.4s ease 0.3s, fill 0.8s ease 1.5s; }
 .js .sat-view .sat-route-reveal { stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.25, 1) 1.3s; }
@@ -976,15 +1020,24 @@ ul { list-style: none; margin: 0; padding: 0; }
 .js .sat-view.is-live .sat-marker,
 .js .sat-view.is-live .sat-chip { opacity: 1; margin-top: 0; }
 
-@media (max-width: 860px) {
-  /* zoom in on the strip between the plot and the town center */
-  .sat-view { --cx: 630; --cy: 90; --cw: 970; --ch: 582; }
-  .sat-crop { aspect-ratio: 970 / 582; }
-  .sat-label:not(.sat-label--home) { display: none; }
-  .sat-label--home { font-size: 13px; padding: 3px 8px; top: 14px; }
-  .sat-dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }
-  .sat-chip { font-size: 12px; padding: 5px 10px; transform: translate(0, -100%); }
+/* Compact map: once the map is narrower than ~900px the scaled labels would be
+   too small to read, so zoom in on the strip between the plot and the town,
+   show numbered dots only and list the places in a legend underneath. Keyed to
+   the map's own width, so it also kicks in on a wide screen that is zoomed in. */
+@container sat (max-width: 899px) {
+  .sat-crop { --cx: 600; --cy: 90; --cw: 1000; --ch: 582; --s: 0.8px; aspect-ratio: 1000 / 582; }
+  /* too narrow for text on the map: names, plot label and distance move to the legend */
+  .sat-label, .sat-chip { display: none; }
   .sat-legend { display: grid; }
+}
+
+/* same thing for browsers without container queries */
+@supports not (container-type: inline-size) {
+  @media (max-width: 940px) {
+    .sat-crop { --cx: 600; --cy: 90; --cw: 1000; --ch: 582; --s: 0.8px; aspect-ratio: 1000 / 582; }
+    .sat-label, .sat-chip { display: none; }
+    .sat-legend { display: grid; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1231,6 +1284,92 @@ ul { list-style: none; margin: 0; padding: 0; }
   .lightbox-close { width: 38px; height: 38px; top: 14px; right: 14px; }
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
+}
+
+/* ---------- Tablet & phone: tighter rhythm ---------- */
+
+@media (max-width: 860px) {
+  .section { padding: 80px 0; }
+  .section-heading { margin-bottom: 40px; }
+  .spec-grid { margin-top: 44px; }
+  .highlight-text { padding: 56px 0; }
+  .modelhouse-cols { gap: 40px; }
+  .modelhouse-details { margin-top: 48px; }
+  .floor-switch { margin-top: 40px; }
+  .location-subheading { margin-top: 44px; }
+  .modelhouse-intro { margin: -20px auto 36px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; line-height: 1.65; }
+  .container { padding: 0 18px; }
+
+  .section { padding: 56px 0; }
+  .section-heading { margin-bottom: 28px; }
+  .section-heading h2 { font-size: clamp(26px, 8vw, 34px); letter-spacing: 3px; margin-bottom: 10px; }
+  .section-heading .rule { width: 48px; }
+  .lead { font-size: 21px; margin-bottom: 14px; }
+  .modelhouse-intro { margin: -10px auto 24px; font-size: 14px; }
+  p { margin-bottom: 12px; }
+  .btn { padding: 12px 24px; font-size: 12px; letter-spacing: 1.5px; }
+  .two-col { gap: 24px; }
+
+  .hero { padding: calc(var(--header-height) + 24px) 0 72px; }
+  .hero-content { padding: 0 18px; }
+  .hero-content .eyebrow { font-size: 14px; letter-spacing: 3px; margin-bottom: 12px; }
+  .hero-content h1 { font-size: clamp(30px, 9vw, 38px); letter-spacing: 1px; margin-bottom: 14px; }
+  .hero-content p { font-size: 15px; margin-bottom: 10px; }
+  .hero-content .hero-note { margin-bottom: 24px; }
+  .scroll-cue { bottom: 18px; font-size: 11px; }
+
+  .spec-grid { margin-top: 32px; }
+  .spec-item { padding: 20px 10px; }
+  .spec-icon { width: 38px; height: 38px; margin-bottom: 10px; }
+  .spec-icon svg { width: 18px; height: 18px; }
+  .spec-value { font-size: 21px; margin-bottom: 2px; }
+  .spec-label { font-size: 11px; }
+
+  .highlight .img-frame { --ar: 16 / 10; }
+  .highlight-text { padding: 40px 0; }
+  .highlight-text .container { gap: 28px; }
+
+  .modelhouse-cols { gap: 28px; }
+  .modelhouse-cols .fact-list { font-size: 1em; }
+  .modelhouse-cols .fact-list li { padding: 13px 0; }
+  .modelhouse-cols .fact-icon { width: 38px; height: 38px; }
+  .modelhouse-cols .fact-value { font-size: 19px; }
+  .modelhouse-details { margin-top: 36px; }
+  .modelhouse-details h3 { font-size: 23px; }
+  .check-list li { padding: 8px 0 8px 28px; font-size: 14px; }
+  .check-list li::before { top: 14px; left: 2px; }
+  .floor-switch { margin-top: 28px; }
+  .floor-tabs { margin-bottom: 14px; }
+  .floor-tabs button { flex: 1 1 0; padding: 11px 10px; font-size: 12px; letter-spacing: 1.5px; }
+
+  .photo-gallery { gap: 10px; padding-bottom: 12px; scroll-padding-left: 0; }
+  .photo-gallery .img-frame { flex-basis: 78%; }
+  .slider-controls { margin-top: 14px; }
+
+  .location-subheading { font-size: 23px; margin: 32px 0 18px; }
+  .sat-crop { box-shadow: 0 12px 30px rgba(28, 29, 33, 0.22); }
+  .sat-legend { margin-top: 14px; gap: 8px 12px; }
+  .sat-legend li { font-size: 12px; gap: 8px; }
+  .legend-dot { width: 22px; height: 22px; font-size: 12px; }
+
+  .team-grid { margin-bottom: 32px; }
+  .team-card { padding: 22px 16px; }
+  .contact-form input,
+  .contact-form textarea { padding: 12px 14px; }
+  .form-row { gap: 12px; margin-bottom: 12px; }
+  .contact-form textarea { min-height: 110px; margin-bottom: 14px; }
+  .form-consent { margin-bottom: 18px; font-size: 12px; }
+
+  .site-footer { padding: 40px 0 20px; }
+  .site-footer .logo { flex-wrap: wrap; justify-content: center; }
+  .site-footer .logo img { height: 72px; }
+  .site-footer .logo-text { font-size: 24px; margin-left: 10px; }
+  .site-footer address { font-size: 13px; margin-bottom: 18px; }
+  .footer-bottom { margin-top: 20px; padding-top: 16px; }
 }
 
 /* ---------- Reveal animation ---------- */
